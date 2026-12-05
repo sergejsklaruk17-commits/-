@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цифровые семейные истории | Курс для старшего поколения</title>
+    <meta name="description" content="Курс по созданию видео из фотографий на смартфоне для людей старшего возраста. Индивидуальные консультации Склярука Сергея Александровича.">
+    
+    <style>
+        /* === Цветовая схема === */
+        :root {
+            --primary-color: #d35400;
+            --secondary-color: #27ae60;
+            --bg-color: #faf7f2;
+            --card-bg: #ffffff;
+            --text-color: #2d2d2d;
+            --light-text: #555555;
+        }
+        * { 
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            font-size: 18px;
+            scroll-behavior: smooth;
+        }
+        
+        /* === Анимации при прокрутке === */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* === Шапка === */
+        header {
+            background-color: var(--card-bg);
+            color: var(--text-color);
+            padding: 3rem 1rem;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-color);
+            position: relative;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        header p {
+            font-size: 1.3rem;
+            margin-top: 0.8rem;
+            color: var(--light-text);
+        }
+        .author {
+            margin-top: 1.2rem;
+            font-size: 1.1rem;
+            font-style: italic;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+        
+        /* === Контейнер === */
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        /* === Секции === */
+        .section {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--primary-color);
+        }
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+        
+        /* === Обо мне === */
+        .about-me {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .about-photo {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            flex-shrink: 0;
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+        }
+        
+        /* === Программа курса === */
+        .program-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .program-list li {
+            padding: 1.2rem 1.5rem;
+            border-left: 5px solid var(--secondary-color);
+            background-color: #f9f9f9;
+            margin-bottom: 1rem;
+            border-radius: 0 6px 6px 0;
+            font-size: 1.05rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .program-list li:hover {
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .program-list strong {
+            display: block;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+        
+        /* === FAQ === */
+        .faq-item {
+            background-color: #f9f9f9;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-color);
+        }
+        .faq-question {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-question::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+        .faq-answer {
+            color: var(--light-text);
+            line-height: 1.6;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            margin-top: 0.5rem;
+        }
+        
+        /* === Видео === */
+        .video-placeholder {
+            background-color: #f0f0f0;
+            min-height: 450px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            color: var(--light-text);
+            font-size: 1.2rem;
+            text-align: center;
+            border: 3px dashed #cccccc;
+            padding: 2rem;
+        }
+        
+        /* === Стоимость === */
+        .price-box {
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary-color), #e67e22);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 10px;
+            border-left: 5px solid var(--secondary-color);
+        }
+        .price-box h2 {
+            color: white;
+            border-bottom-color: rgba(255,255,255,0.3);
+        }
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+        .discount {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* === Кнопка === */
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1.2rem 2.5rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 1rem;
+        }
+        .btn:hover {
+            background-color: #229954;
+            transform: translateY(-2px);
+        }
+        
+        /* === Контакты === */
+        .contacts {
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .contacts a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .contacts a:hover {
+            text-decoration: underline;
+        }
+        
+        /* === Соцсети === */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+        .social-link:hover {
+            transform: scale(1.1);
+        }
+        .social-whatsapp {
+            background-color: #25D366;
+        }
+        .social-telegram {
+            background-color: #0088cc;
+        }
+        .social-phone {
+            background-color: var(--primary-color);
+        }
+        
+        /* === Кнопка наверх === */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 1000;
+        }
+        .scroll-top.visible {
+            opacity: 1;
+        }
+        .scroll-top:hover {
+            transform: scale(1.1);
+            background-color: #e67e22;
+        }
+        
+        /* === Футер === */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--text-color);
+            color: white;
+            font-size: 1rem;
+            margin-top: 2rem;
+        }
+        footer .motto {
+            font-style: italic;
+            opacity: 0.9;
+            margin-top: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        /* === Адаптивность === */
+        @media (max-width: 768px) {
+            .about-me {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about-photo {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+        }
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            header p { font-size: 1.1rem; }
+            .price { font-size: 2.2rem; }
+            .section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ШАПКА -->
+<header>
+    <h1>Цифровые семейные истории</h1>
+    <p>Создаём красивые видео из фотографий на смартфоне — в спокойном темпе и без сложных программ</p>
+    <div class="author">Автор курса: Склярук Сергей Александрович</div>
+</header>
+
+<div class="container">
+
+    <!-- ОБО МНЕ -->
+    <div class="section fade-in">
+        <h2>Обо мне</h2>
+        <div class="about-me">
+            <div class="about-photo">👨‍🏫</div>
+            <div class="about-text">
+                <p>Меня зовут <strong>Склярук Сергей Александрович</strong>, и я уже более 5 лет помогаю людям старшего возраста освоить современные технологии.</p>
+                <p>Моя миссия — показать, что смартфон может быть не источником стресса, а инструментом для общения с близкими. Я верю, что каждый человек заслуживает чувствовать себя уверенно в цифровом мире, независимо от возраста.</p>
+                <p>На моих занятиях царит атмосфера поддержки и терпения. Никакой спешки, никаких сложных терминов — только понятные шаги и реальный результат, который радует вас и ваших близких.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- О КУРСЕ -->
+    <div class="section fade-in">
+        <h2>О курсе</h2>
+        <p>Этот курс создан <strong>специально для людей старшего возраста</strong>. Мы понимаем, что новые технологии могут вызывать тревогу, поэтому мы убрали все сложные термины и лишние программы.</p>
+        <p>Никакого стресса и спешки: только пошаговые инструкции, крупный шрифт в материалах, печатные памятки и индивидуальная помощь на каждом занятии.</p>
+        <p><strong>Главная цель:</strong> научить вас радовать внуков современными видеооткрытками и сохранять самые дорогие воспоминания в цифровом виде — без страха «сломать» телефон.</p>
+    </div>
+
+    <!-- ПРОГРАММА -->
+    <div class="section fade-in">
+        <h2>Программа курса (4 занятия)</h2>
+        <ul class="program-list">
+            <li>
+                <strong>Занятие 1. Наводим порядок</strong>
+                Как находить, сохранять и не терять фотографии в смартфоне. Основы цифровой безопасности.
+            </li>
+            <li>
+                <strong>Занятие 2. Магия монтажа</strong>
+                Создаём первый видеоролик: выстраиваем кадры, добавляем музыку и подпись. Вы — режиссёр своего видео!
+            </li>
+            <li>
+                <strong>Занятие 3. Безопасный обмен</strong>
+                Как отправить видео родным без потери качества и не попасться на уловки мошенников в мессенджерах.
+            </li>
+            <li>
+                <strong>Занятие 4. Итоговый проект</strong>
+                Создание собственного мини-фильма о семье и его торжественная презентация перед группой.
+            </li>
+        </ul>
+    </div>
+
+    <!-- FAQ -->
+    <div class="section fade-in">
+        <h2>Частые вопросы</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">А если у меня старый телефон?</div>
+            <div class="faq-answer">
+                Не переживайте! Встроенные редакторы для создания видео работают даже на телефонах 5-7 летней давности. Если ваш смартфон может делать фотографии и звонить — он подходит для курса.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">А если я совсем ничего не понимаю в технологиях?</div>
+            <div class="faq-answer">
+                Это идеально! Курс создан именно для начинающих. Мы начинаем с самых основ и движемся маленькими шагами. Я рядом на каждом этапе и помогу разобраться с любой кнопкой.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">Можно ли заниматься индивидуально?</div>
+            <div class="faq-answer">
+                Да, конечно! Индивидуальные занятия проходят в удобное для вас время, можно даже у вас дома. Стоимость индивидуального занятия — 1500₽ (вместо 1125₽ в группе).
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">А если я пропущу занятие?</div>
+            <div class="faq-answer">
+                Ничего страшного! Я всегда могу провести дополнительное занятие или объяснить пропущенный материал по телефону. Кроме того, у вас остаются печатные памятки, по которым можно повторить всё дома.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">Что делать, если дома что-то не получится?</div>
+            <div class="faq-answer">
+                Просто позвоните или напишите в WhatsApp! Я оказываю поддержку между занятиями и помогу разобраться с любой проблемой. Вы не останетесь один на один с технологиями.
+            </div>
+        </div>
+    </div>
+
+    <!-- РЕКЛАМНЫЙ РОЛИК -->
+    <div class="section fade-in">
+        <h2>Посмотрите, как это просто</h2>
+        <div class="video-placeholder">
+            🎬 <br><br>
+            <strong>Место для вашего рекламного ролика</strong><br>
+            (см. инструкцию в комментариях HTML-кода)
+        </div>
+    </div>
+
+    <!-- СТОИМОСТЬ -->
+    <div class="section price-box fade-in">
+        <h2>Стоимость обучения</h2>
+        <p>Полный курс из 4 занятий + печатные памятки крупным шрифтом + поддержка в мессенджере между занятиями</p>
+        <div class="price">4 500 ₽</div>
+        <div class="discount">Скидка 10% при записи до конца месяца</div>
+        <a href="tel:+79536748012" class="btn">Записаться на курс</a>
+        <p style="margin-top: 1.5rem; font-size: 1rem; opacity: 0.9;">
+            Или позвоните: <a href="tel:+79536748012" style="color: white; text-decoration: underline;">+7 (953) 674-80-12</a>
+        </p>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div class="section contacts fade-in">
+        <h2>Контакты</h2>
+        <p><strong>Консультант:</strong> Склярук Сергей Александрович</p>
+        <p>📞 Телефон: <a href="tel:+79536748012">+7 (953) 674-80-12</a></p>
+        <p>📧 Email: <a href="mailto:sklyaruk@example.com">sklyaruk@example.com</a></p>
+        <p style="margin-top: 1.5rem; font-size: 1rem; color: var(--light-text);">
+            Занятия проходят индивидуально или в мини-группах (до 5 человек).<br>
+            Возможны выездные консультации на дом.
+        </p>
+        
+        <!-- Соцсети -->
+        <div class="social-links">
+            <a href="https://wa.me/79536748012" class="social-link social-whatsapp" title="WhatsApp">💬</a>
+            <a href="https://t.me/+79536748012" class="social-link social-telegram" title="Telegram">✈️</a>
+            <a href="tel:+79536748012" class="social-link social-phone" title="Позвонить">📞</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- КНОПКА НАВЕРХ -->
+<button class="scroll-top" id="scrollTop">↑</button>
+
+<!-- ФУТЕР -->
+<footer>
+    <p>© 2026 «Цифровые семейные истории» | Склярук Сергей Александрович</p>
+    <p class="motto">«Технологии для семьи, а не для стресса»</p>
+</footer>
+
+<script>
+    // Анимация при прокрутке
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, observerOptions);
+    
+    document.querySelectorAll('.fade-in').forEach(el => {
+        observer.observe(el);
+    });
+    
+    // FAQ аккордеон
+    document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+            const faqItem = question.parentElement;
+            faqItem.classList.toggle('active');
+        });
+    });
+    
+    // Кнопка наверх
+    const scrollTopBtn = document.getElementById('scrollTop');
+    
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollTopBtn.classList.add('visible');
+        } else {
+            scrollTopBtn.classList.remove('visible');
+        }
+    });
+    
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+</script>
+
+</body>
+</html>
